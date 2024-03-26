@@ -1,0 +1,16 @@
+# Python:
+ Jest to popularny i wszechstronny język programowania, który został wybrany do
+implementacji aplikacji MailBuddy. Python oferuje prostą składnię, dużą liczbę bibliotek oraz
+wsparcie dla wielu paradygmatów programowania, co czyni go idealnym wyborem do
+szybkiego tworzenia aplikacji.
+# Tkinter:
+ Tkinter jest standardową biblioteką interfejsu użytkownika (UI) dla Pythona, która
+umożliwia tworzenie prostych aplikacji desktopowych. W przypadku aplikacji MailBuddy,
+Tkinter został wykorzystany do stworzenia intuicyjnego interfejsu użytkownika, który
+umożliwia użytkownikowi łatwe definiowanie konfiguracji wysyłki e-mail.
+# Pandas:
+ Pandas to biblioteka do manipulacji i analizy danych w języku Python. W aplikacji
+MailBuddy, Pandas jest wykorzystywany do wczytywania danych z plików XLSX i CSV oraz do
+ich przetwarzania. Dzięki Pandas, możliwe jest łatwe operowanie na danych, takie jak
+filtrowanie, grupowanie czy łączenie, co jest istotne w kontekście spersonalizowania treści
+e-maili na podstawie różnych źródeł danych.
