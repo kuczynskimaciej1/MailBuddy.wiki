@@ -1,6 +1,6 @@
 ![_9c303212-e43f-4331-951c-7c32009a1172](https://github.com/kuczynskimaciej1/MailBuddy/assets/54312917/07c07eca-8248-41bb-b272-60e648d1a7c3)
 
-# Cel
+# Cel projektu
 Celem pracy jest opracowanie aplikacji desktopowej MailBuddy dla systemu Windows, której
 głównym zadaniem będzie automatyzacja procesu generowania i wysyłania
 spersonalizowanych wiadomości e-mail. Aplikacja będzie zaprojektowana w sposób
