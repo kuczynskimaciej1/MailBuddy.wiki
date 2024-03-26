@@ -24,3 +24,43 @@ wyświetla komunikat o błędzie.
 - Te klasy tworzą podstawę dla obsługi różnych typów źródeł danych w aplikacji MailBuddy.
 Dzięki zastosowaniu abstrakcji, możliwe jest łatwe dodawanie nowych źródeł danych
 poprzez implementację nowych klas obsługujących te źródła.
+# interface.py
+Plik interface.py zawiera kod interfejsu użytkownika aplikacji MailBuddy napisanej w
+Tkinterze. Plik ten tworzy interfejs użytkownika aplikacji MailBuddy, umożliwiając
+użytkownikowi manipulowanie grupami mailowymi, tworzenie szablonów wiadomości oraz
+wysyłanie wiadomości e-mail. Interfejs został zaimplementowany w bibliotece Tkinter dla
+języka Python.
+- Funkcja usun_tekst():
+Ta funkcja jest wywoływana po kliknięciu przycisku "Usuń". Jej celem jest wyczyszczenie
+pola tekstowego, w którym wprowadzany jest tekst wiadomości. Wewnątrz tej funkcji
+wywoływana jest metoda delete() na obiekcie pola tekstowego (entry_text), aby usunąć cały
+tekst od pierwszego do ostatniego znaku.
+- Funkcja wyslij_mail():
+Ta funkcja jest powiązana z przyciskiem "Wyślij". Jej zadaniem jest pobranie adresata oraz
+treści wiadomości z odpowiednich pól interfejsu użytkownika. Następnie wyświetla
+informacje o wysłaniu wiadomości, ale w rzeczywistości tylko drukuje te informacje na
+konsoli.
+- Funkcja utworz_grupe():
+Po kliknięciu przycisku "Grupy", ta funkcja pozwala użytkownikowi na utworzenie nowej
+grupy mailowej. Poprzez dialogi simpledialog, użytkownik wprowadza nazwę grupy oraz
+adresy email oddzielone przecinkami. Te informacje są następnie zapisywane w słowniku
+grupy.
+- Funkcja zapisz_grupy():
+Ta funkcja zapisuje utworzone grupy emailowe do pliku tekstowego o nazwie "grupy.txt". W
+pętli iteruje po elementach słownika grupy, gdzie kluczami są nazwy grup, a wartościami
+listy adresów email należących do danej grupy. Następnie zapisuje te informacje w formacie
+"nazwa_grupy:adresy_email" w pliku.
+- Funkcja update_grupy():
+Jest to funkcja aktualizująca wyświetlaną listę grup mailowych w interfejsie graficznym.
+Najpierw włącza przycisk "Zapisz", który jest wyłączony domyślnie, a następnie czyszczone
+jest okno listy grupy_listbox. Następnie, dla każdej grupy mailowej w słowniku grupy,
+dodawany jest jej klucz do listy grupy_listbox.
+- Funkcja edytuj_grupe():
+Ta funkcja umożliwia edycję wybranej grupy mailowej. Jeśli użytkownik wybierze grupę z
+listy i poda nowe adresy email, to zostaną one zaktualizowane w słowniku grupy, a
+następnie lista grup zostanie zaktualizowana za pomocą funkcji update_grupy().
+- Funkcja dodaj_szablon():
+Ta funkcja służy do dodawania nowych szablonów wiadomości email. Poprzez dialog
+simpledialog, użytkownik może wprowadzić treść nowego szablonu. Ta treść jest następnie
+dodawana do listy szablony, ale w kodzie brakuje fragmentu odpowiedzialnego za
+aktualizację widoku listy szablonów w interfejsie.
