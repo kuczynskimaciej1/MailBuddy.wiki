@@ -3,7 +3,7 @@
 implementacji aplikacji MailBuddy. Python oferuje prostą składnię, dużą liczbę bibliotek oraz
 wsparcie dla wielu paradygmatów programowania, co czyni go idealnym wyborem do
 szybkiego tworzenia aplikacji.
-##  Tkinter
+# Tkinter
  Tkinter jest standardową biblioteką interfejsu użytkownika (UI) dla Pythona, która
 umożliwia tworzenie prostych aplikacji desktopowych. W przypadku aplikacji MailBuddy,
 Tkinter został wykorzystany do stworzenia intuicyjnego interfejsu użytkownika, który
