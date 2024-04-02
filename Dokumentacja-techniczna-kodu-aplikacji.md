@@ -76,3 +76,23 @@ Plik ConfigExporter_test.py zawiera zestaw testów jednostkowych napisanych w fr
 - test_export_to_database: Ten test ma na celu przetestowanie eksportu konfiguracji do bazy danych. Obecnie jest wyłączony (przez brak implementacji). Zawiera zakomentowany kod, który sugeruje wykorzystanie ConfigExporter do eksportu danych do bazy danych.
 
 - test_export_to_json: Ten test sprawdza poprawność eksportu konfiguracji do pliku JSON. Tworzony jest plik tymczasowy, a następnie sprawdzane jest czy plik został utworzony oraz czy jego zawartość jest poprawna (jest typu string).
+
+# SQLite_operations_test.py
+Plik SQLite_operations_test.py zawiera zestaw testów jednostkowych napisanych w frameworku pytest dla operacji na bazie danych SQLite. Testy te sprawdzają poprawność działania operacji wstawiania danych do bazy danych SQLite oraz inne aspekty związane z manipulacją danymi.
+
+- contact1: Jest to fixture, która zwraca przykładowy obiekt typu Contact. Fixture ta może być wykorzystywana w testach do przygotowania danych testowych.
+
+- sqliteConnection: Fixture ta tworzy i zwraca połączenie do bazy danych SQLite. Jest to użyteczne w celu testowania operacji na bazie danych.
+
+- dropDatabase: Jest to fixture, która usuwa plik bazy danych SQLite jeśli istnieje.
+
+- createDatabase: Ta fixture tworzy nową bazę danych SQLite oraz tabelę Contacts w tej bazie danych.
+
+- recreateDatabase: Jest to fixture, która wykorzystuje wcześniejsze fixtury dropDatabase i createDatabase do ponownego utworzenia bazy danych przed wykonaniem testów.
+
+- test_contact_sqlite_insertable: Jest to test sprawdzający, czy dane mogą być poprawnie wstawiane do bazy danych SQLite. Test ten wykonuje operację wstawiania danych do bazy danych, a następnie sprawdza czy dane zostały poprawnie wstawione poprzez wykonanie zapytania SQL i porównanie wyników z oczekiwaniami.
+
+
+
+
+
