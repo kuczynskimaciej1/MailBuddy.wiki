@@ -66,7 +66,7 @@ dodawana do listy szablony, ale w kodzie brakuje fragmentu odpowiedzialnego za
 aktualizację widoku listy szablonów w interfejsie.
 
 
-#ConfigExporter_test.py
+# ConfigExporter_test.py
 Plik ConfigExporter_test.py zawiera zestaw testów jednostkowych napisanych w frameworku pytest dla klasy ConfigExporter oraz związanych funkcji. Testy te sprawdzają różne aspekty zachowania klasy ConfigExporter oraz jej metod.
 
 - test_to_database: Jest to test sprawdzający, czy obiekt ConfigExporter utworzony za pomocą metody ToDatabase posiada oczekiwane właściwości, takie jak odpowiedni typ oraz czy właściwość export i location są ustawione odpowiednio.
