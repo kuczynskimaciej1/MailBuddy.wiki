@@ -16,3 +16,6 @@ MailBuddy, Pandas jest wykorzystywany do wczytywania danych z plików XLSX i CSV
 ich przetwarzania. Dzięki Pandas, możliwe jest łatwe operowanie na danych, takie jak
 filtrowanie, grupowanie czy łączenie, co jest istotne w kontekście spersonalizowania treści
 e-maili na podstawie różnych źródeł danych.
+
+## Pytest
+pytest to framework do testowania w języku Python. Pozwala na pisanie prostych i czytelnych testów jednostkowych oraz testów funkcjonalnych. Dzięki przejrzystej składni oraz bogatej funkcjonalności, pytest jest często wybierany przez programistów jako narzędzie do automatyzacji testów w swoich projektach.
