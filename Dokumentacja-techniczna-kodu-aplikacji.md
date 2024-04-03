@@ -73,7 +73,7 @@ Plik ConfigExporter_test.py zawiera zestaw testów jednostkowych napisanych w fr
 
 - test_json_exporter_factory: Ten test sprawdza poprawność działania metody fabrycznej ToJSON w klasie ConfigExporter. Sprawdzane jest, czy obiekt ConfigExporter utworzony za pomocą tej metody posiada właściwe atrybuty oraz czy typ eksportu oraz lokalizacja są ustawione poprawnie.
 
-- test_export_to_database: Ten test ma na celu przetestowanie eksportu konfiguracji do bazy danych. Obecnie jest wyłączony (przez brak implementacji). Zawiera zakomentowany kod, który sugeruje wykorzystanie ConfigExporter do eksportu danych do bazy danych.
+- test_export_to_database: Ten test ma na celu przetestowanie eksportu konfiguracji do bazy danych. Zawiera zakomentowany kod, który sugeruje wykorzystanie ConfigExporter do eksportu danych do bazy danych.
 
 - test_export_to_json: Ten test sprawdza poprawność eksportu konfiguracji do pliku JSON. Tworzony jest plik tymczasowy, a następnie sprawdzane jest czy plik został utworzony oraz czy jego zawartość jest poprawna (jest typu string).
 
