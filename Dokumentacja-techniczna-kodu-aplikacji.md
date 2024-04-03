@@ -109,7 +109,8 @@ Plik models.py definiuje różne modele danych wykorzystywane w aplikacji.
 
 # test_samples.py
 plik test_samples.py zawiera testy jednostkowe napisane z użyciem frameworka Pytest.
-
+- os: Moduł Pythona zapewniający funkcje do interakcji z systemem operacyjnym, w tym manipulację ścieżkami i innymi operacjami na plikach.
+- sqlite3: Moduł Pythona, który pozwala na interakcję z bazami danych SQLite, w tym wykonywanie poleceń SQL i zarządzanie transakcjami.
 - testSamplesPath: Ścieżka do katalogu z przykładowymi danymi testowymi.
 - getTemplate: Funkcja w formie fixture, która zwraca obiekt Template na podstawie parametrów zdefiniowanych w pliku testowym.
 - test_samples_exist(getTemplate): Sprawdza, czy każdy plik szablonu istnieje i czy nie jest pusty.
