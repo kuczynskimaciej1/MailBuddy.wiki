@@ -108,7 +108,7 @@ Plik models.py definiuje różne modele danych wykorzystywane w aplikacji.
 - Message: Klasa reprezentująca wiadomość email. Rozszerza klasę MIMEMultipart, co pozwala na tworzenie wieloczęściowych wiadomości email. Przechowuje informacje o odbiorcy oraz ewentualnych załącznikach. Dostarcza metody do pobierania nazwy tabeli (getTableName) i tworzenia zapytania tworzącego tabelę w bazie danych (getCreateTableString).
 
 # test_samples.py
-plik test_samples.py zawiera testy jednostkowe napisane z użyciem frameworka Pytest.
+Plik test_samples.py zawiera testy jednostkowe napisane z użyciem frameworka Pytest.
 - os: Moduł Pythona zapewniający funkcje do interakcji z systemem operacyjnym, w tym manipulację ścieżkami i innymi operacjami na plikach.
 - sqlite3: Moduł Pythona, który pozwala na interakcję z bazami danych SQLite, w tym wykonywanie poleceń SQL i zarządzanie transakcjami.
 - testSamplesPath: Ścieżka do katalogu z przykładowymi danymi testowymi.
