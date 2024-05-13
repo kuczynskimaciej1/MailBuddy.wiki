@@ -1,3 +1,32 @@
+# main.py
+plik pełni rolę punktu wejścia do aplikacji. Jest odpowiedzialny za inicjalizację wszystkich niezbędnych komponentów, zarządzanie danymi oraz uruchamianie interfejsu użytkownika.
+- Importy:
+MessagingService.senders i MessagingService.readers: Moduły obsługujące wysyłanie i odbieranie wiadomości.
+UserInfo.LoginService: Moduł do zarządzania procesem logowania.
+group_controller: Kontroler grup, który odpowiada za operacje na grupach użytkowników.
+models: Moduł zawierający definicje modeli danych, takich jak szablony, załączniki, kontakty, wiadomości, grupy itp.
+Triggers.triggers: Moduł definiujący wyzwalacze, które uruchamiają określone akcje w aplikacji.
+interface: Interfejs użytkownika, który umożliwia interakcję z aplikacją.
+DataSources.dataSources: Moduł odpowiedzialny za obsługę źródeł danych, w tym połączenie z bazą danych.
+additionalTableSetup: Dodatkowe konfiguracje tabel w bazie danych.
+- Zmienne globalne:
+dbname: Nazwa pliku bazy danych SQLite, w którym przechowywane są dane aplikacji.
+dbURL: Ścieżka do bazy danych w formacie URL.
+tables: Lista klas modeli danych, które mapowane są na tabele w bazie danych.
+db: Obiekt interfejsu do zarządzania bazą danych.
+- Funkcje:
+populateInterface: Funkcja, która przydziela odpowiednie funkcje interfejsu użytkownika dla poszczególnych klas modeli danych, umożliwiając wyświetlanie tych danych w interfejsie.
+pushQueuedInstances: Funkcja odpowiedzialna za zapisanie oczekujących instancji modeli danych do bazy danych.
+- Główna część programu:
+Tworzenie obiektu DatabaseHandler do obsługi bazy danych SQLite.
+Ustawienie obiektu DatabaseHandler w kontrolerze grup, umożliwiając mu dostęp do bazy danych.
+Inicjalizacja interfejsu użytkownika.
+Sprawdzenie integralności bazy danych.
+Ładowanie zapisanego stanu aplikacji z bazy danych.
+Wypełnienie interfejsu użytkownika danymi z bazy danych.
+Dodanie zadania okresowego do interfejsu użytkownika, które wywołuje funkcję pushQueuedInstances co 5000 milisekund.
+Uruchomienie interfejsu użytkownika, umożliwiając interakcję z aplikacją.
+
 # dataSources.py
 Plik dataSources.py zawiera definicje klas odpowiedzialnych za obsługę różnych źródeł
 danych w aplikacji MailBuddy. Jego główne zadanie to dostarczenie interfejsu IDataSource
