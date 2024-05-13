@@ -24,46 +24,49 @@ wyświetla komunikat o błędzie.
 - Te klasy tworzą podstawę dla obsługi różnych typów źródeł danych w aplikacji MailBuddy.
 Dzięki zastosowaniu abstrakcji, możliwe jest łatwe dodawanie nowych źródeł danych
 poprzez implementację nowych klas obsługujących te źródła.
+
 # interface.py
 Plik interface.py zawiera kod interfejsu użytkownika aplikacji MailBuddy napisanej w
 Tkinterze. Plik ten tworzy interfejs użytkownika aplikacji MailBuddy, umożliwiając
 użytkownikowi manipulowanie grupami mailowymi, tworzenie szablonów wiadomości oraz
 wysyłanie wiadomości e-mail. Interfejs został zaimplementowany w bibliotece Tkinter dla
 języka Python.
-- Funkcja usun_tekst():
-Ta funkcja jest wywoływana po kliknięciu przycisku "Usuń". Jej celem jest wyczyszczenie
-pola tekstowego, w którym wprowadzany jest tekst wiadomości. Wewnątrz tej funkcji
-wywoływana jest metoda delete() na obiekcie pola tekstowego (entry_text), aby usunąć cały
-tekst od pierwszego do ostatniego znaku.
-- Funkcja wyslij_mail():
-Ta funkcja jest powiązana z przyciskiem "Wyślij". Jej zadaniem jest pobranie adresata oraz
-treści wiadomości z odpowiednich pól interfejsu użytkownika. Następnie wyświetla
-informacje o wysłaniu wiadomości, ale w rzeczywistości tylko drukuje te informacje na
-konsoli.
-- Funkcja utworz_grupe():
-Po kliknięciu przycisku "Grupy", ta funkcja pozwala użytkownikowi na utworzenie nowej
-grupy mailowej. Poprzez dialogi simpledialog, użytkownik wprowadza nazwę grupy oraz
-adresy email oddzielone przecinkami. Te informacje są następnie zapisywane w słowniku
-grupy.
-- Funkcja zapisz_grupy():
-Ta funkcja zapisuje utworzone grupy emailowe do pliku tekstowego o nazwie "grupy.txt". W
-pętli iteruje po elementach słownika grupy, gdzie kluczami są nazwy grup, a wartościami
-listy adresów email należących do danej grupy. Następnie zapisuje te informacje w formacie
-"nazwa_grupy:adresy_email" w pliku.
-- Funkcja update_grupy():
-Jest to funkcja aktualizująca wyświetlaną listę grup mailowych w interfejsie graficznym.
-Najpierw włącza przycisk "Zapisz", który jest wyłączony domyślnie, a następnie czyszczone
-jest okno listy grupy_listbox. Następnie, dla każdej grupy mailowej w słowniku grupy,
-dodawany jest jej klucz do listy grupy_listbox.
-- Funkcja edytuj_grupe():
-Ta funkcja umożliwia edycję wybranej grupy mailowej. Jeśli użytkownik wybierze grupę z
-listy i poda nowe adresy email, to zostaną one zaktualizowane w słowniku grupy, a
-następnie lista grup zostanie zaktualizowana za pomocą funkcji update_grupy().
-- Funkcja dodaj_szablon():
-Ta funkcja służy do dodawania nowych szablonów wiadomości email. Poprzez dialog
-simpledialog, użytkownik może wprowadzić treść nowego szablonu. Ta treść jest następnie
-dodawana do listy szablony, ale w kodzie brakuje fragmentu odpowiedzialnego za
-aktualizację widoku listy szablonów w interfejsie.
+
+- Settings:
+Klasa Settings odpowiada za interfejs użytkownika służący do konfiguracji ustawień aplikacji MailBuddy, takich jak połączenie z serwerem pocztowym.
+Funkcje:
+__init__(self, root): Konstruktor klasy inicjalizuje okno ustawień, ustawiając jego tytuł, tło i rozmiar.
+prepareInterface(self): Metoda ta przygotowuje interfejs okna ustawień, dodając etykiety, pola wyboru i przyciski.
+connect(self): Funkcja wywoływana po naciśnięciu przycisku "Połącz", która próbuje zestawić połączenie z serwerem pocztowym na podstawie wprowadzonych przez użytkownika danych.
+change_email(self): Po kliknięciu przycisku "Dodaj nowy adres mailowy", ta metoda otwiera okno pozwalające na dodanie nowego adresu e-mail.
+close(self): Metoda zamyka okno ustawień.
+
+- AppUI:
+Klasa AppUI zarządza głównym interfejsem użytkownika aplikacji MailBuddy, umożliwiając interakcję użytkownika z różnymi funkcjonalnościami programu.
+Funkcje:
+__init__(self): Konstruktor klasy inicjalizuje główne okno interfejsu użytkownika.
+prepareInterface(self): Ta metoda przygotowuje interfejs głównego okna aplikacji, dodając menu, nawigację, panele grup mailowych, szablony wiadomości i okno wprowadzania wiadomości.
+add_periodic_task(self, period: int, func: Callable): Metoda dodaje funkcję, która będzie wykonywana cyklicznie co określony czas.
+run(self): Metoda uruchamia główną pętlę interfejsu użytkownika.
+__exit_clicked(self): Ta metoda obsługuje zdarzenie zamknięcia aplikacji.
+Pozostałe funkcje odpowiadają za obsługę różnych akcji użytkownika, takich jak dodawanie szablonów, grup, wysyłanie wiadomości itp.
+
+- TemplateEditor:
+Klasa TemplateEditor umożliwia użytkownikowi edycję szablonów wiadomości w aplikacji MailBuddy.
+Funkcje:
+__init__(self, parent: AppUI, master: Misc, obj: Template | None = None): Konstruktor klasy inicjalizuje okno edycji szablonu, przyjmując obiekt szablonu jako opcjonalny argument.
+prepareInterface(self): Metoda przygotowuje interfejs okna edycji szablonu, umożliwiając użytkownikowi wprowadzenie zmian w treści szablonu.
+__save_template_clicked(self, template_name: str, template_content: str): Ta metoda zapisuje wprowadzone zmiany w szablonie wiadomości.
+__template_window_insert_placeholder(self, template_text: str, placeholders: list[str] = []): Metoda wstawia nową lukę do szablonu wiadomości.
+
+- GroupEditor:
+Klasa GroupEditor umożliwia użytkownikowi tworzenie i edycję grup mailowych w aplikacji MailBuddy.
+Funkcje:
+prepareInterface(self): Ta metoda przygotowuje interfejs okna edycji grupy, pozwalając użytkownikowi na dodawanie i usuwanie kontaktów z grupy.
+update(self): Metoda aktualizuje widok okna edycji grupy, odzwierciedlając wprowadzone zmiany.
+add_contact(self, c: Contact): Dodaje nowy kontakt do grupy.
+add_contact_from_list_window(self): Metoda otwiera okno, które umożliwia dodanie kontaktów z listy do grupy.
+__save_group_clicked(self): Ta metoda zapisuje wprowadzone zmiany w grupie kontaktów.
 
 
 # ConfigExporter_test.py
