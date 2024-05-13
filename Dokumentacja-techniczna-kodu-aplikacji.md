@@ -34,7 +34,6 @@ języka Python.
 
 - Settings:
 Klasa Settings odpowiada za interfejs użytkownika służący do konfiguracji ustawień aplikacji MailBuddy, takich jak połączenie z serwerem pocztowym.
-Funkcje:
 1. __init__(self, root): Konstruktor klasy inicjalizuje okno ustawień, ustawiając jego tytuł, tło i rozmiar.
 1. prepareInterface(self): Metoda ta przygotowuje interfejs okna ustawień, dodając etykiety, pola wyboru i przyciski.
 1. connect(self): Funkcja wywoływana po naciśnięciu przycisku "Połącz", która próbuje zestawić połączenie z serwerem pocztowym na podstawie wprowadzonych przez użytkownika danych.
@@ -43,10 +42,9 @@ Funkcje:
 
 - AppUI:
 Klasa AppUI zarządza głównym interfejsem użytkownika aplikacji MailBuddy, umożliwiając interakcję użytkownika z różnymi funkcjonalnościami programu.
-Funkcje:
-__init__(self): Konstruktor klasy inicjalizuje główne okno interfejsu użytkownika.
-prepareInterface(self): Ta metoda przygotowuje interfejs głównego okna aplikacji, dodając menu, nawigację, panele grup mailowych, szablony wiadomości i okno wprowadzania wiadomości.
-add_periodic_task(self, period: int, func: Callable): Metoda dodaje funkcję, która będzie wykonywana cyklicznie co określony czas.
+1. __init__(self): Konstruktor klasy inicjalizuje główne okno interfejsu użytkownika.
+1. prepareInterface(self): Ta metoda przygotowuje interfejs głównego okna aplikacji, dodając menu, nawigację, panele grup mailowych, szablony wiadomości i okno wprowadzania wiadomości.
+> add_periodic_task(self, period: int, func: Callable): Metoda dodaje funkcję, która będzie wykonywana cyklicznie co określony czas.
 run(self): Metoda uruchamia główną pętlę interfejsu użytkownika.
 __exit_clicked(self): Ta metoda obsługuje zdarzenie zamknięcia aplikacji.
 Pozostałe funkcje odpowiadają za obsługę różnych akcji użytkownika, takich jak dodawanie szablonów, grup, wysyłanie wiadomości itp.
