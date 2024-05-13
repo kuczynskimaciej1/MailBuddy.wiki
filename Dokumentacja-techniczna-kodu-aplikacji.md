@@ -44,27 +44,25 @@ Klasa Settings odpowiada za interfejs użytkownika służący do konfiguracji us
 Klasa AppUI zarządza głównym interfejsem użytkownika aplikacji MailBuddy, umożliwiając interakcję użytkownika z różnymi funkcjonalnościami programu.
 1. __init__(self): Konstruktor klasy inicjalizuje główne okno interfejsu użytkownika.
 1. prepareInterface(self): Ta metoda przygotowuje interfejs głównego okna aplikacji, dodając menu, nawigację, panele grup mailowych, szablony wiadomości i okno wprowadzania wiadomości.
-> add_periodic_task(self, period: int, func: Callable): Metoda dodaje funkcję, która będzie wykonywana cyklicznie co określony czas.
-run(self): Metoda uruchamia główną pętlę interfejsu użytkownika.
-__exit_clicked(self): Ta metoda obsługuje zdarzenie zamknięcia aplikacji.
-Pozostałe funkcje odpowiadają za obsługę różnych akcji użytkownika, takich jak dodawanie szablonów, grup, wysyłanie wiadomości itp.
+1.  add_periodic_task(self, period: int, func: Callable): Metoda dodaje funkcję, która będzie wykonywana cyklicznie co określony czas.
+1. run(self): Metoda uruchamia główną pętlę interfejsu użytkownika.
+1. __exit_clicked(self): Ta metoda obsługuje zdarzenie zamknięcia aplikacji.
+Pozostałe funkcje odpowiadają za obsługę różnych akcji użytkownika, takich jak dodawanie szablonów, grup, wysyłanie wiadomości
 
 - TemplateEditor:
 Klasa TemplateEditor umożliwia użytkownikowi edycję szablonów wiadomości w aplikacji MailBuddy.
-Funkcje:
-__init__(self, parent: AppUI, master: Misc, obj: Template | None = None): Konstruktor klasy inicjalizuje okno edycji szablonu, przyjmując obiekt szablonu jako opcjonalny argument.
-prepareInterface(self): Metoda przygotowuje interfejs okna edycji szablonu, umożliwiając użytkownikowi wprowadzenie zmian w treści szablonu.
-__save_template_clicked(self, template_name: str, template_content: str): Ta metoda zapisuje wprowadzone zmiany w szablonie wiadomości.
-__template_window_insert_placeholder(self, template_text: str, placeholders: list[str] = []): Metoda wstawia nową lukę do szablonu wiadomości.
+1. __init__(self, parent: AppUI, master: Misc, obj: Template | None = None): Konstruktor klasy inicjalizuje okno edycji szablonu, przyjmując obiekt szablonu jako opcjonalny argument.
+1. prepareInterface(self): Metoda przygotowuje interfejs okna edycji szablonu, umożliwiając użytkownikowi wprowadzenie zmian w treści szablonu.
+1. __save_template_clicked(self, template_name: str, template_content: str): Ta metoda zapisuje wprowadzone zmiany w szablonie wiadomości.
+1. __template_window_insert_placeholder(self, template_text: str, placeholders: list[str] = []): Metoda wstawia nową lukę do szablonu wiadomości.
 
 - GroupEditor:
 Klasa GroupEditor umożliwia użytkownikowi tworzenie i edycję grup mailowych w aplikacji MailBuddy.
-Funkcje:
-prepareInterface(self): Ta metoda przygotowuje interfejs okna edycji grupy, pozwalając użytkownikowi na dodawanie i usuwanie kontaktów z grupy.
-update(self): Metoda aktualizuje widok okna edycji grupy, odzwierciedlając wprowadzone zmiany.
-add_contact(self, c: Contact): Dodaje nowy kontakt do grupy.
-add_contact_from_list_window(self): Metoda otwiera okno, które umożliwia dodanie kontaktów z listy do grupy.
-__save_group_clicked(self): Ta metoda zapisuje wprowadzone zmiany w grupie kontaktów.
+1. prepareInterface(self): Ta metoda przygotowuje interfejs okna edycji grupy, pozwalając użytkownikowi na dodawanie i usuwanie kontaktów z grupy.
+1. update(self): Metoda aktualizuje widok okna edycji grupy, odzwierciedlając wprowadzone zmiany.
+1. add_contact(self, c: Contact): Dodaje nowy kontakt do grupy.
+1. add_contact_from_list_window(self): Metoda otwiera okno, które umożliwia dodanie kontaktów z listy do grupy.
+1. __save_group_clicked(self): Ta metoda zapisuje wprowadzone zmiany w grupie kontaktów.
 
 
 # ConfigExporter_test.py
