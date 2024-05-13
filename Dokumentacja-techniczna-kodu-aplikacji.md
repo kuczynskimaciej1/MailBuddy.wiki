@@ -116,11 +116,11 @@ Plik test_samples.py zawiera testy jednostkowe napisane z użyciem frameworka Py
 - test_template_sqlite_insertable(recreateDatabase, sqliteConnection, getTemplate): Testuje, czy szablony można wstawić do bazy danych SQLite. Wstawia dane do bazy, pobiera wstawione dane
 - test_template_sqlite_insertable(recreateDatabase, sqliteConnection, getTemplate): Testuje, czy szablony można wstawić do bazy danych SQLite. Wstawia dane do bazy, pobiera wstawione dane i sprawdza, czy są zgodne z oczekiwanymi. Używa fixture createDatabase do utworzenia struktury bazy danych i getTemplate do uzyskania danych testowych.
 
-# Plik test_templates.py
+# test_templates.py
 Plik zawiera testy jednostkowe dla funkcji zapisu i odczytu obiektów klasy Template do/z bazy danych SQLite.
--Fixture: getTemplate
+- Fixture: getTemplate
 Ta fixture przygotowuje obiekty klasy Template z plików HTML znajdujących się w katalogu testowym. Dla każdego szablonu w katalogu testowym jest tworzony obiekt Template, gdzie klucz to nazwa szablonu, a wartość to ścieżka do pliku z szablonem.
--Test: test_template_sqlite_insertable
+- Test: test_template_sqlite_insertable
 Test ten sprawdza funkcjonalność zapisu i pobierania obiektów Template do/z bazy danych SQLite.
 Usuwa i tworzy nową bazę danych.
 Zapisuje obiekt Template do bazy danych.
