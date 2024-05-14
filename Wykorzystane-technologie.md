@@ -19,3 +19,6 @@ e-maili na podstawie różnych źródeł danych.
 
 ## Pytest
 pytest to framework do testowania w języku Python. Pozwala na pisanie prostych i czytelnych testów jednostkowych oraz testów funkcjonalnych. Dzięki przejrzystej składni oraz bogatej funkcjonalności, pytest jest często wybierany przez programistów jako narzędzie do automatyzacji testów w swoich projektach.
+
+## tkhtmlview
+TkHTMLView to widget do wyświetlania treści HTML w aplikacjach opartych na Tkinter, popularnym zestawie narzędzi do tworzenia interfejsów graficznych w języku Python. TkHTMLView umożliwia wyświetlanie treści HTML wewnątrz aplikacji Tkinter, co jest przydatne na przykład do wyświetlania dokumentacji, pomocy, czy też innych tekstów sformatowanych w HTML.Ten widget umożliwia tworzenie interfejsów użytkownika, które łączą ze sobą treści statyczne i dynamiczne, wykorzystując pełną gamę możliwości formatowania dostępną w języku HTML. TkHTMLView obsługuje wiele standardowych elementów HTML, takich jak nagłówki, listy, obrazy i wiele innych.
