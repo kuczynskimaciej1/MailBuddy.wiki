@@ -137,21 +137,6 @@ Plik SQLite_operations_test.py zawiera zestaw testów jednostkowych napisanych w
 
 - test_contact_sqlite_insertable: Jest to test sprawdzający, czy dane mogą być poprawnie wstawiane do bazy danych SQLite. Test ten wykonuje operację wstawiania danych do bazy danych, a następnie sprawdza czy dane zostały poprawnie wstawione poprzez wykonanie zapytania SQL i porównanie wyników z oczekiwaniami.
 
-# models.py
-Plik models.py definiuje różne modele danych wykorzystywane w aplikacji.
-
-- IModel: Jest to klasa abstrakcyjna definiująca interfejs dla wszystkich modeli danych. Zawiera metody abstrakcyjne, takie jak __init__, getCreateTableString, getTableName, getFromDatasource, postToDatasource, które muszą być zaimplementowane przez klasy dziedziczące.
-
-- Template: Klasa reprezentująca szablon wiadomości. Przechowuje tytuł i zawartość szablonu, oraz dostarcza metody do pobierania nazwy tabeli (getTableName) i tworzenia zapytania tworzącego tabelę w bazie danych (getCreateTableString).
-
-- Attachment: Klasa reprezentująca załącznik do wiadomości. Przechowuje ścieżkę do pliku, jego typ oraz dostarcza metodę do przygotowania załącznika do wysłania.
-
-- Contact: Klasa reprezentująca kontakt. Przechowuje imię, nazwisko i adres email kontaktu oraz dostarcza metody do pobierania nazwy tabeli (getTableName) i tworzenia zapytania tworzącego tabelę w bazie danych (getCreateTableString).
-
-- User: Klasa reprezentująca użytkownika. Składa się z obiektu klasy Contact oraz hasła.
-
-- Message: Klasa reprezentująca wiadomość email. Rozszerza klasę MIMEMultipart, co pozwala na tworzenie wieloczęściowych wiadomości email. Przechowuje informacje o odbiorcy oraz ewentualnych załącznikach. Dostarcza metody do pobierania nazwy tabeli (getTableName) i tworzenia zapytania tworzącego tabelę w bazie danych (getCreateTableString).
-
 # test_samples.py
 Plik test_samples.py zawiera testy jednostkowe napisane z użyciem frameworka Pytest.
 - os: Moduł Pythona zapewniający funkcje do interakcji z systemem operacyjnym, w tym manipulację ścieżkami i innymi operacjami na plikach.
