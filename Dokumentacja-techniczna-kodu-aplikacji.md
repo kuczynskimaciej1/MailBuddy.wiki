@@ -110,8 +110,8 @@ Klasa GroupEditor umożliwia użytkownikowi tworzenie i edycję grup mailowych w
 1. add_contact_from_list_window(self): Metoda otwiera okno, które umożliwia dodanie kontaktów z listy do grupy.
 1. __save_group_clicked(self): Ta metoda zapisuje wprowadzone zmiany w grupie kontaktów.
 
-
-# ConfigExporter_test.py
+# Testy
+##  ConfigExporter_test.py
 Plik ConfigExporter_test.py zawiera zestaw testów jednostkowych napisanych w frameworku pytest dla klasy ConfigExporter oraz związanych funkcji. Testy te sprawdzają różne aspekty zachowania klasy ConfigExporter oraz jej metod.
 
 - test_to_database: Jest to test sprawdzający, czy obiekt ConfigExporter utworzony za pomocą metody ToDatabase posiada oczekiwane właściwości, takie jak odpowiedni typ oraz czy właściwość export i location są ustawione odpowiednio.
