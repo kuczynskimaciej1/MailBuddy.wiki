@@ -122,7 +122,7 @@ Plik ConfigExporter_test.py zawiera zestaw testów jednostkowych napisanych w fr
 
 - test_export_to_json: Ten test sprawdza poprawność eksportu konfiguracji do pliku JSON. Tworzony jest plik tymczasowy, a następnie sprawdzane jest czy plik został utworzony oraz czy jego zawartość jest poprawna (jest typu string).
 
-# SQLite_operations_test.py
+##  SQLite_operations_test.py
 Plik SQLite_operations_test.py zawiera zestaw testów jednostkowych napisanych w frameworku pytest dla operacji na bazie danych SQLite. Testy te sprawdzają poprawność działania operacji wstawiania danych do bazy danych SQLite oraz inne aspekty związane z manipulacją danymi.
 
 - contact1: Jest to fixture, która zwraca przykładowy obiekt typu Contact. Fixture ta może być wykorzystywana w testach do przygotowania danych testowych.
@@ -137,7 +137,7 @@ Plik SQLite_operations_test.py zawiera zestaw testów jednostkowych napisanych w
 
 - test_contact_sqlite_insertable: Jest to test sprawdzający, czy dane mogą być poprawnie wstawiane do bazy danych SQLite. Test ten wykonuje operację wstawiania danych do bazy danych, a następnie sprawdza czy dane zostały poprawnie wstawione poprzez wykonanie zapytania SQL i porównanie wyników z oczekiwaniami.
 
-# test_samples.py
+##  test_samples.py
 Plik test_samples.py zawiera testy jednostkowe napisane z użyciem frameworka Pytest.
 - os: Moduł Pythona zapewniający funkcje do interakcji z systemem operacyjnym, w tym manipulację ścieżkami i innymi operacjami na plikach.
 - sqlite3: Moduł Pythona, który pozwala na interakcję z bazami danych SQLite, w tym wykonywanie poleceń SQL i zarządzanie transakcjami.
@@ -147,7 +147,7 @@ Plik test_samples.py zawiera testy jednostkowe napisane z użyciem frameworka Py
 - test_template_sqlite_insertable(recreateDatabase, sqliteConnection, getTemplate): Testuje, czy szablony można wstawić do bazy danych SQLite. Wstawia dane do bazy, pobiera wstawione dane
 - test_template_sqlite_insertable(recreateDatabase, sqliteConnection, getTemplate): Testuje, czy szablony można wstawić do bazy danych SQLite. Wstawia dane do bazy, pobiera wstawione dane i sprawdza, czy są zgodne z oczekiwanymi. Używa fixture createDatabase do utworzenia struktury bazy danych i getTemplate do uzyskania danych testowych.
 
-# test_templates.py
+##  test_templates.py
 Plik zawiera testy jednostkowe dla funkcji zapisu i odczytu obiektów klasy Template do oraz z bazy danych SQLite.
 - Fixture: getTemplate
 Ta fixture przygotowuje obiekty klasy Template z plików HTML znajdujących się w katalogu testowym. Dla każdego szablonu w katalogu testowym jest tworzony obiekt Template, gdzie klucz to nazwa szablonu, a wartość to ścieżka do pliku z szablonem.
@@ -158,7 +158,7 @@ Zapisuje obiekt Template do bazy danych.
 Pobiera ten obiekt z bazy danych i porównuje go z oryginalnym obiektem Template.
 Test ten sprawdza poprawność zapisu i odczytu obiektów Template do oraz z bazy danych.
 
-# imapLogin_test.py
+##  imapLogin_test.py
 Plik imapLogin_test.py zawiera testy jednostkowe dla modułu obsługującego logowanie do serwera IMAP, szczególnie dla usługi Gmail.
 - Importy:
 pytest: Biblioteka do uruchamiania testów.
