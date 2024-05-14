@@ -157,3 +157,18 @@ Usuwa i tworzy nową bazę danych.
 Zapisuje obiekt Template do bazy danych.
 Pobiera ten obiekt z bazy danych i porównuje go z oryginalnym obiektem Template.
 Test ten sprawdza poprawność zapisu i odczytu obiektów Template do oraz z bazy danych.
+
+# imapLogin_test.py
+Plik imapLogin_test.py zawiera testy jednostkowe dla modułu obsługującego logowanie do serwera IMAP, szczególnie dla usługi Gmail.
+- Importy:
+pytest: Biblioteka do uruchamiania testów.
+MessagingService.readers.IMAPReader: Moduł zawierający klasę IMAPReader, która obsługuje odczyt wiadomości z protokołu IMAP.
+personalSecrets: Moduł zawierający poufne informacje, takie jak hasła do kont pocztowych. Jest on importowany w trybie try/except, aby umożliwić testowanie w przypadku, gdy te dane są dostępne.
+dataGenerators.getGmailOAuth2Secret: Funkcja generująca tajne informacje uwierzytelniające dla konta Gmail.
+- Fixture:
+createImapReaderGmail: Fixture tworząca obiekt IMAPReader skonfigurowany dla konta Gmail. Jest to funkcja wywoływana przed każdym testem, która zwraca obiekt IMAPReader dla konta Gmail.
+Testy:
+
+test_createImapReaderGmail: Test sprawdzający, czy obiekt IMAPReader dla konta Gmail został poprawnie utworzony i skonfigurowany. Sprawdzane są atrybuty takie jak oauth2_access_token, host i port.
+
+test_loginInGmail: Test sprawdzający poprawność procesu logowania do konta Gmail za pomocą obiektu IMAPReader. Test jest pomijany (@pytest.mark.skipif) w przypadku braku dostępnych poufnych informacji (secrets).
