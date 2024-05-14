@@ -167,8 +167,7 @@ personalSecrets: Moduł zawierający poufne informacje, takie jak hasła do kont
 dataGenerators.getGmailOAuth2Secret: Funkcja generująca tajne informacje uwierzytelniające dla konta Gmail.
 - Fixture:
 createImapReaderGmail: Fixture tworząca obiekt IMAPReader skonfigurowany dla konta Gmail. Jest to funkcja wywoływana przed każdym testem, która zwraca obiekt IMAPReader dla konta Gmail.
-Testy:
-
+- Testy:
 test_createImapReaderGmail: Test sprawdzający, czy obiekt IMAPReader dla konta Gmail został poprawnie utworzony i skonfigurowany. Sprawdzane są atrybuty takie jak oauth2_access_token, host i port.
 
 test_loginInGmail: Test sprawdzający poprawność procesu logowania do konta Gmail za pomocą obiektu IMAPReader. Test jest pomijany (@pytest.mark.skipif) w przypadku braku dostępnych poufnych informacji (secrets).
