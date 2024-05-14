@@ -26,6 +26,23 @@ Sprawdzenie integralności bazy danych.
 Wypełnienie interfejsu użytkownika danymi z bazy danych.
 Dodanie zadania okresowego do interfejsu użytkownika, które wywołuje funkcję pushQueuedInstances co 5000 milisekund.
 Uruchomienie interfejsu użytkownika, umożliwiając interakcję z aplikacją.
+# models.py
+Plik models.py definiuje różne modele danych wykorzystywane w aplikacji. Zawiera klasy reprezentujące szablony wiadomości, załączniki, kontakty, użytkowników, wiadomości oraz grupy.
+
+- Klasa IModel
+Jest to klasa która jest podstawą dla wszystkich modeli danych. Zawiera metodę queueSave(), która umożliwia kolejkowanie instancji do zapisu.
+- Klasa Template
+Klasa reprezentująca szablony wiadomości. Zawiera pola takie jak identyfikator, nazwa i treść szablonu. Posiada również metody do zarządzania tymi polami oraz kolejki do zapisu.
+- Klasa Attachment
+Klasa reprezentująca załączniki do wiadomości. Przechowuje informacje takie jak nazwa pliku, ścieżka do pliku i typ załącznika.
+- Klasa Contact
+Klasa reprezentująca kontakt. Przechowuje imię, nazwisko i adres email kontaktu. Posiada metody do zarządzania tymi informacjami oraz do weryfikacji poprawności adresu email.
+- Klasa User
+Klasa reprezentująca użytkownika. Składa się z obiektu klasy Contact oraz hasła.
+- Klasa Message
+Klasa reprezentująca wiadomość email. Rozszerza klasę MIMEMultipart, co pozwala na tworzenie wieloczęściowych wiadomości email. Przechowuje informacje o odbiorcy oraz ewentualnych załącznikach.
+- Klasa Group
+Klasa reprezentująca grupę kontaktów. Przechowuje identyfikator, nazwę oraz listę kontaktów należących do tej grupy. Posiada metody do zarządzania tymi informacjami.
 
 # dataSources.py
 Plik dataSources.py zawiera definicje klas odpowiedzialnych za obsługę różnych źródeł
