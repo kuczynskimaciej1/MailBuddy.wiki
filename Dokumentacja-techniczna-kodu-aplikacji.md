@@ -71,9 +71,9 @@ wyświetla komunikat o błędzie.
 Dzięki zastosowaniu abstrakcji, możliwe jest łatwe dodawanie nowych źródeł danych
 poprzez implementację nowych klas obsługujących te źródła.
 
-# interface.py
-Plik interface.py zawiera kod interfejsu użytkownika aplikacji MailBuddy napisanej w
-Tkinterze. Plik ten tworzy interfejs użytkownika aplikacji MailBuddy, umożliwiając
+# Folder interface
+Folder interface zawiera kod interfejsu użytkownika aplikacji MailBuddy napisanej w
+Tkinterze. Folder ten zawiera interfejs użytkownika aplikacji MailBuddy, umożliwiając
 użytkownikowi manipulowanie grupami mailowymi, tworzenie szablonów wiadomości oraz
 wysyłanie wiadomości e-mail. Interfejs został zaimplementowany w bibliotece Tkinter dla
 języka Python.
@@ -109,6 +109,12 @@ Klasa GroupEditor umożliwia użytkownikowi tworzenie i edycję grup mailowych w
 1. add_contact(self, c: Contact): Dodaje nowy kontakt do grupy.
 1. add_contact_from_list_window(self): Metoda otwiera okno, które umożliwia dodanie kontaktów z listy do grupy.
 1. __save_group_clicked(self): Ta metoda zapisuje wprowadzone zmiany w grupie kontaktów.
+
+# Folder Userinfo
+## Plik cfgExporter.py
+cfgExporter.py zawiera klasę ConfigExporter, która umożliwia eksportowanie konfiguracji aplikacji do bazy danych lub pliku JSON. Klasa wykorzystuje enumerację ExportLocation do określenia miejsca docelowego eksportu. Metody klasowe ToDatabase i ToJSON tworzą odpowiednie instancje eksportera. Metoda Export realizuje eksport w zależności od wybranego miejsca docelowego, serializując dane modeli i zapisując je w odpowiednim formacie.
+## Plik LoginService.py
+LoginService.py zawiera funkcję loginPrompt, która pobiera od użytkownika dane logowania (email, hasło, imię, nazwisko) za pomocą interfejsu wiersza poleceń. Funkcja zwraca zebrane dane jako krotkę, umożliwiając ich dalsze przetwarzanie w aplikacji.
 
 # Testy
 ##  ConfigExporter_test.py
