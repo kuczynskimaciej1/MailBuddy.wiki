@@ -71,6 +71,18 @@ wyświetla komunikat o błędzie.
 Dzięki zastosowaniu abstrakcji, możliwe jest łatwe dodawanie nowych źródeł danych
 poprzez implementację nowych klas obsługujących te źródła.
 
+# group_controller.py
+Plik group_controller.py definiuje kontroler do zarządzania grupami i kontaktami w aplikacji. Kluczową klasą w tym pliku jest GroupController, która wykorzystuje źródło danych IDataSource do przechowywania i manipulowania informacjami o grupach i kontaktach.
+
+Klasa GroupController
+1. Atrybut dbh: Klasa posiada statyczny atrybut dbh typu IDataSource, który jest używany do interakcji z bazą danych.
+
+1. Metoda setDbHandler: Ta metoda ustawia źródło danych dla kontrolera. Przyjmuje jako argument obiekt implementujący interfejs IDataSource.
+1. Metoda add_contact: Ta metoda dodaje kontakt do grupy. Jeśli kontakt zostanie pomyślnie dodany do grupy, tworzy nowy wpis w tabeli GroupContacts i zapisuje go w bazie danych.
+1. Metoda delete_connection: Ta metoda usuwa powiązanie między grupą a kontaktem. Pobiera wszystkie wpisy GroupContacts pasujące do danej grupy i kontaktu, a następnie usuwa je z bazy danych.
+1. Metoda get_contacts: Ta metoda pobiera wszystkie kontakty należące do danej grupy. Korzysta z tabeli GroupContacts do znalezienia wszystkich powiązanych kontaktów, a następnie pobiera szczegóły każdego kontaktu z bazy danych.
+
+
 # Folder interface
 Folder interface zawiera kod interfejsu użytkownika aplikacji MailBuddy napisanej w
 Tkinterze. Folder ten zawiera interfejs użytkownika aplikacji MailBuddy, umożliwiając
