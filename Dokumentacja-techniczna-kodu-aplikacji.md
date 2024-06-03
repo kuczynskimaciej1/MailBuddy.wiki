@@ -112,7 +112,7 @@ Klasa GroupEditor umożliwia użytkownikowi tworzenie i edycję grup mailowych w
 
 # Folder Userinfo
 ## Plik cfgExporter.py
-cfgExporter.py zawiera klasę ConfigExporter, która umożliwia eksportowanie konfiguracji aplikacji do bazy danych lub pliku JSON. Klasa wykorzystuje enumerację ExportLocation do określenia miejsca docelowego eksportu. Metody klasowe ToDatabase i ToJSON tworzą odpowiednie instancje eksportera. Metoda Export realizuje eksport w zależności od wybranego miejsca docelowego, serializując dane modeli i zapisując je w odpowiednim formacie.
+cfgExporter.py zawiera klasę ConfigExporter, która umożliwia eksportowanie konfiguracji aplikacji do bazy danych lub pliku JSON. Klasa wykorzystuje enumerację ExportLocation do określenia miejsca docelowego eksportu. Metody klasowe ToDatabase i ToJSON tworzą odpowiednie instancje eksportera. Metoda Export realizuje eksport w zależności od wybranego miejsca docelowego, zapisując je w odpowiednim formacie.
 ## Plik LoginService.py
 LoginService.py zawiera funkcję loginPrompt, która pobiera od użytkownika dane logowania (email, hasło, imię, nazwisko) za pomocą interfejsu wiersza poleceń. Funkcja zwraca zebrane dane jako krotkę, umożliwiając ich dalsze przetwarzanie w aplikacji.
 
