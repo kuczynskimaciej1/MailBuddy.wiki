@@ -110,6 +110,37 @@ Klasa GroupEditor umożliwia użytkownikowi tworzenie i edycję grup mailowych w
 1. add_contact_from_list_window(self): Metoda otwiera okno, które umożliwia dodanie kontaktów z listy do grupy.
 1. __save_group_clicked(self): Ta metoda zapisuje wprowadzone zmiany w grupie kontaktów.
 
+# Folder MessagingService
+## Plik accountInfo.py
+Plik accountInfo.py zawiera funkcje pomocnicze do zarządzania ustawieniami konta e-mail, w tym do odkrywania ustawień serwera pocztowego na podstawie domeny e-mail. Funkcje w tym pliku obejmują uzyskiwanie rekordów MX, ustawień autodiscover oraz testowanie połączeń IMAP i SMTP.
+
+1. Funkcje get_domain i get_mx_records: Wyodrębniają domenę z adresu e-mail i uzyskują rekordy MX dla tej domeny.
+1. Funkcja get_autodiscover_settings: Pobiera ustawienia autodiscover z serwera.
+1. Funkcja parse_email_settings: Przetwarza ustawienia serwera pocztowego z formatu XML.
+1. Funkcje test_imap_connection i test_smtp_connection: Testują połączenia z serwerami IMAP i SMTP.
+1. Funkcja discover_email_settings: Łączy powyższe funkcje, aby odkryć i przetestować ustawienia serwera pocztowego dla danego adresu e-mail.
+
+## Plik ethereal_demo.py
+Plik ethereal_demo.py zawiera skrypt do wysyłania wiadomości e-mail za pomocą serwera SMTP Ethereal. Skrypt używa biblioteki smtplib do nawiązania połączenia z serwerem SMTP i wysyłania e-maili.
+
+1. Funkcja send_email: Konstruktuje i wysyła wiadomość e-mail z określonym nadawcą, odbiorcą, tematem i treścią, korzystając z serwera SMTP Ethereal.
+
+## Plik readers.py
+Plik readers.py definiuje abstrakcyjną klasę bazową IReader oraz klasy IMAPReader i MockIMAPReader, które implementują interfejs do odczytywania wiadomości e-mail z serwerów IMAP.
+
+1. Klasa IReader: Abstrakcyjna klasa bazowa z metodą ReadAll.
+1. Klasa IMAPReader: Implementuje IReader i rozszerza IMAP4_SSL, umożliwiając logowanie się przy użyciu OAuth2.
+1. Klasa MockIMAPReader: Prosta implementacja IReader do testowania.
+
+## Plik senders.py
+Plik senders.py definiuje abstrakcyjną klasę bazową ISender oraz klasę SMTPSender, która implementuje interfejs do wysyłania wiadomości e-mail za pomocą SMTP.
+
+1. Klasa ISender: Abstrakcyjna klasa bazowa z metodą Send.
+1. Klasa SMTPSender: Implementuje ISender i wykorzystuje smtplib do wysyłania e-maili do grupy kontaktów na podstawie szablonu i użytkownika.
+
+## Plik smtp_data.py
+Plik smtp_data.py definiuje globalne zmienne konfiguracyjne dla połączenia SMTP, takie jak host, port, metoda zabezpieczeń, e-mail i hasło.
+
 # Folder Userinfo
 ## Plik cfgExporter.py
 cfgExporter.py zawiera klasę ConfigExporter, która umożliwia eksportowanie konfiguracji aplikacji do bazy danych lub pliku JSON. Klasa wykorzystuje enumerację ExportLocation do określenia miejsca docelowego eksportu. Metody klasowe ToDatabase i ToJSON tworzą odpowiednie instancje eksportera. Metoda Export realizuje eksport w zależności od wybranego miejsca docelowego, zapisując je w odpowiednim formacie.
