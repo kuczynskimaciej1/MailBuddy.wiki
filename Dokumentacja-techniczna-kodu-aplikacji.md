@@ -129,6 +129,58 @@ ContactList.py odpowiada za zarządzanie oknem listy kontaktów w aplikacji Mail
 * search_contact umożliwia wyszukiwanie kontaktów na podstawie wprowadzonego kryterium (imienia, nazwiska lub adresu e-mail). Po wprowadzeniu kryterium, metoda czyści obecnie wyświetlaną listę i wyświetla tylko te kontakty, które spełniają kryteria wyszukiwania.
 * add_manual_contact_window otwiera nowe okno dialogowe (AddContactWindow) pozwalające na ręczne dodanie nowego kontaktu.
 
+## ExternalSourceImportWindow.py
+ExternalSourceImportWindow.py zawiera kod odpowiedzialny za okno importu danych z zewnętrznych źródeł (plików Excel) do aplikacji MailBuddy. Kluczową klasą jest ExternalSourceImportWindow, która dziedziczy po klasie Toplevel z tkintera, umożliwiając tworzenie nowego okna podrzędnego.
+
+* __init__ - Inicjalizuje okno, ustawiając rodzica (parent), główne okno (master) oraz szablon (template). Następnie wywołuje metodę prepareInterface do przygotowania interfejsu użytkownika. Inicjalizuje także zmienną file_path na None.
+
+* prepareInterface
+Konfiguruje interfejs użytkownika, ustawiając tytuł okna oraz rozkład siatki. Tworzy i rozmieszcza widżety, takie jak etykiety, przyciski, pole kombi (Combobox), drzewo (Treeview) oraz pasek przewijania (Scrollbar).
+Etykieta label oraz przycisk select_button umożliwiają wybór pliku.
+Etykieta combobox_label oraz pole combobox służą do wyboru arkusza z wybranego pliku Excel.
+Drzewo treeview wyświetla podgląd zawartości wybranego arkusza.
+Przycisk add_button pozwala na dodanie danych z wybranego arkusza.
+
+* browse_file
+Otwiera okno dialogowe do wyboru pliku Excel, a następnie wywołuje metodę load_worksheets do załadowania dostępnych arkuszy z wybranego pliku.
+
+* load_worksheets
+Ładuje arkusze z wybranego pliku Excel i aktualizuje pole (Combobox) wartościami nazw arkuszy. Ustawia domyślnie pierwszy arkusz jako wybrany i wywołuje update_preview, aby zaktualizować podgląd danych.
+
+* update_preview
+Aktualizuje podgląd danych na podstawie wybranego arkusza. Usuwa poprzednie dane z drzewa (Treeview) i dodaje nowe wiersze. Sprawdza, czy w pierwszym wierszu arkusza znajduje się kolumna Email, aby umożliwić późniejsze połączenie danych.
+* Metoda add_data
+Tworzy obiekt DataImport z wybraną ścieżką pliku i ustawia go jako dane importowane do szablonu (template). Następnie aktualizuje interfejs rodzica i zamyka okno.
+
+## GroupEditor.py
+GroupEditor.py zawiera kod odpowiedzialny za edytowanie grup kontaktów w aplikacji
+* __init__ - Inicjalizuje okno, ustawiając rodzica (parent) oraz grupę (edited). Jeśli grupa nie została przekazana, tworzy nową grupę.
+* prepareInterface
+Konfiguruje interfejs użytkownika, ustawiając tytuł okna oraz rozmieszczenie widżetów. Tworzy i rozmieszcza etykiety, pola tekstowe, przyciski oraz definiuje ich akcje. Ustawia siatkę, aby umożliwić dynamiczne rozmieszczanie widżetów.
+* Widżety:
+1. name_label i name_entry - Etykieta i pole tekstowe do wprowadzania nazwy grupy.
+1. email_label i email_text - Etykieta i pole tekstowe do wyświetlania i edycji adresów email.
+1. btn_add_list_contact - Przycisk do otwarcia okna listy kontaktów.
+1. btn_save - Przycisk do zapisania grupy.
+1. btn_import - Przycisk do importu adresów email z pliku Excel.
+1. btn_export - Przycisk do eksportu adresów email do pliku Excel.
+* update
+Aktualizuje interfejs użytkownika na podstawie aktualnej grupy. Jeśli grupa jest edytowana, ustawia tytuł okna i wypełnia pola tekstowe odpowiednimi danymi. Jeśli tworzona jest nowa grupa, ustawia odpowiedni tytuł.
+* add_contact
+Dodaje adres email kontaktu do pola tekstowego.
+* dd_contact_from_list_window
+Otwiera okno listy kontaktów (ContactList), umożliwiając dodanie kontaktów z listy.
+* __save_group_clicked
+Zapisuje grupę, aktualizując nazwę grupy na podstawie wprowadzonego tekstu w name_entry. Wywołuje metodę update rodzica i zamyka okno edytora grupy.
+* import_emails
+Otwiera okno dialogowe do wyboru pliku Excel, wczytuje adresy email z wybranego pliku i dodaje je do pola tekstowego.
+* export_emails
+Otwiera okno dialogowe do zapisania pliku Excel, zbiera adresy email z pola tekstowego i zapisuje je do pliku Excel.
+
+
+
+
+
 
 
 
