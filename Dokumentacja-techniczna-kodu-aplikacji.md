@@ -205,6 +205,40 @@ Zamyka okno ustawień.
 
 
 
+## TemplateEditor.py
+TemplateEditor.py zawiera kod odpowiedzialny za edytor szablonów w aplikacji MailBuddy. Główna klasa TemplateEditor, dziedziczy po klasie Toplevel z tkintera, co pozwala na tworzenie nowego okna podrzędnego do edycji szablonów.
+* placeholder_text - Tekst, który jest używany jako miejsce wstawienia dynamicznego wypełnienia w szablonie.
+* __init__ - Inicjalizuje okno edytora szablonów, ustawiając rodzica (parent) oraz przygotowując interfejs użytkownika. Inicjalizuje obiekt Template i jeśli istnieje powiązany DataImport, tworzy instancję GapFillSource.
+* prepareInterface
+Konfiguruje interfejs użytkownika, ustawiając tytuł okna oraz rozmieszczenie widżetów. Tworzy i rozmieszcza etykiety, pola tekstowe, przyciski oraz definiuje ich akcje.
+* Widżety:
+1. name_label - Etykieta dla nazwy szablonu.
+1. name_entry - Pole tekstowe do wprowadzania nazwy szablonu.
+1. template_text - Pole tekstowe do wprowadzania zawartości szablonu z obsługą HTML.
+1. template_preview - Widżet do wyświetlania podglądu HTML szablonu.
+1. btn_save - Przycisk do zapisywania szablonu.
+1. btn_insert_placeholder - Przycisk do wstawiania miejsca wypełnienia.
+1. btn_add_external_source - Przycisk do dodawania zewnętrznego źródła danych.
+* update_combo_values
+Aktualizuje wartości listy rozwijanej dla miejsc wypełnienia na podstawie instancji GapFillSource
+* __add_external_source_clicked
+Otwiera okno ExternalSourceImportWindow do dodawania zewnętrznego źródła danych.
+* update
+Aktualizuje dane szablonu, tworząc nowe instancje GapFillSource.
+* __on_html_key_clicked
+Obsługuje zdarzenia klawiatury, generując zdarzenie <<TextModified>> przy zmianie tekstu.
+* _on_text_changed
+Aktualizuje podgląd HTML na podstawie zawartości template_text. Zamienia miejsca wypełnienia na podgląd dynamicznego tekstu.
+* __save_template_clicked
+Zapisuje szablon, ustawiając jego nazwę i zawartość na podstawie wprowadzonych danych, a następnie zamyka okno edytora.
+* hide_combobox
+Ukrywa listę rozwijaną z miejscami wypełnienia.
+* __template_window_insert_placeholder
+Wstawia miejsce wypełnienia do template_text i konfiguruje jego styl.
+* __show_placeholder_menu
+Wyświetla menu z listą rozwijaną do wyboru miejsca wypełnienia.
+* __on_placeholder_selection
+Obsługuje wybór miejsca wypełnienia z listy rozwijanej, zamieniając zaznaczony tekst na wybrane miejsce wypełnienia.
 
 
 
