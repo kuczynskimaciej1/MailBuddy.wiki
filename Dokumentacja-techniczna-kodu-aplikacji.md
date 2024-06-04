@@ -115,7 +115,19 @@ Interfejs użytkownika jest podzielony na kilka paneli:
 * Panel szablonów (__create_template_pane), który zawiera listbox do wyświetlania szablonów, etykietę oraz przycisk do wybierania szablonu.
 * Panel wejściowy maili (__create_mail_input_pane), który zawiera pole do wprowadzania adresów e-mail, etykietę oraz element HTMLLabel do wyświetlania zawartości wybranego szablonu.
 
+## ContactList.py
+ContactList.py odpowiada za zarządzanie oknem listy kontaktów w aplikacji MailBuddy. Kluczową klasą w tym pliku jest ContactList, która dziedziczy po klasie Toplevel z tkintera, umożliwiając tworzenie nowego okna podrzędnego.
 
+* Klasa ContactList jest inicjalizowana z odniesieniem do rodzica oraz opcjonalnie grupy , do której mogą być dodawane kontakty. Konstruktor ustawia te wartości i inicjalizuje okno podrzędne.
+
+* Metoda prepareInterface przygotowuje interfejs użytkownika dla okna listy kontaktów. Ustawia tytuł okna, rozmiar i położenie. Następnie tworzy główny kontener contact_frame, w którym umieszcza elementy interfejsu takie jak: pole wyszukiwania, przyciski do przewijania listy kontaktów oraz wewnętrzną ramkę do przechowywania kontaktów.
+
+* populateWindow wypełnia okno listą wszystkich kontaktów. Jeśli okno jest otwarte dla konkretnej grupy, oznacza kontakty, które już są dodane do grupy. Każdy kontakt jest reprezentowany przez wiersz zawierający etykiety z informacjami o kontakcie oraz pole wyboru (Checkbutton), które umożliwia dodanie lub usunięcie kontaktu z grupy.
+* create_contact_widget tworzy pojedynczy wiersz dla kontaktu, zawierający etykiety i pole wyboru (Checkbutton). Jeśli pole wyboru jest zaznaczone, kontakt jest dodawany do grupy, w przeciwnym razie jest usuwany z grupy.
+* add_contact_to_group dodaje kontakt do grupy za pomocą GroupController.add_contact i aktualizuje interfejs rodzica. Obsługuje także wyjątek IntegrityError, który może wystąpić przy próbie dodania już istniejącego kontaktu do grupy.
+* remove_contact_from_group usuwa kontakt z grupy za pomocą GroupController.delete_connection i aktualizuje interfejs rodzica.
+* search_contact umożliwia wyszukiwanie kontaktów na podstawie wprowadzonego kryterium (imienia, nazwiska lub adresu e-mail). Po wprowadzeniu kryterium, metoda czyści obecnie wyświetlaną listę i wyświetla tylko te kontakty, które spełniają kryteria wyszukiwania.
+* add_manual_contact_window otwiera nowe okno dialogowe (AddContactWindow) pozwalające na ręczne dodanie nowego kontaktu.
 
 
 
