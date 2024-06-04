@@ -90,37 +90,36 @@ użytkownikowi manipulowanie grupami mailowymi, tworzenie szablonów wiadomości
 wysyłanie wiadomości e-mail. Interfejs został zaimplementowany w bibliotece Tkinter dla
 języka Python.
 
-- Settings:
-Klasa Settings odpowiada za interfejs użytkownika służący do konfiguracji ustawień aplikacji MailBuddy, takich jak połączenie z serwerem pocztowym.
-1. __init__(self, root): Konstruktor klasy inicjalizuje okno ustawień, ustawiając jego tytuł, tło i rozmiar.
-1. prepareInterface(self): Metoda ta przygotowuje interfejs okna ustawień, dodając etykiety, pola wyboru i przyciski.
-1. connect(self): Funkcja wywoływana po naciśnięciu przycisku "Połącz", która próbuje zestawić połączenie z serwerem pocztowym na podstawie wprowadzonych przez użytkownika danych.
-1. change_email(self): Po kliknięciu przycisku "Dodaj nowy adres mailowy", ta metoda otwiera okno pozwalające na dodanie nowego adresu e-mail.
-1. close(self): Metoda zamyka okno ustawień.
+##  AddContactWindow.py
+AddContactWindow.py jest odpowiedzialny za tworzenie okna dialogowego do dodawania nowych kontaktów w aplikacji. Główną klasą w tym pliku jest AddContactWindow, która dziedziczy po klasie Toplevel z biblioteki tkinter, co pozwala na otwarcie nowego okna dialogowego w kontekście nadrzędnego okna aplikacji.
 
-- AppUI:
-Klasa AppUI zarządza głównym interfejsem użytkownika aplikacji MailBuddy, umożliwiając interakcję użytkownika z różnymi funkcjonalnościami programu.
-1. __init__(self): Konstruktor klasy inicjalizuje główne okno interfejsu użytkownika.
-1. prepareInterface(self): Ta metoda przygotowuje interfejs głównego okna aplikacji, dodając menu, nawigację, panele grup mailowych, szablony wiadomości i okno wprowadzania wiadomości.
-1.  add_periodic_task(self, period: int, func: Callable): Metoda dodaje funkcję, która będzie wykonywana cyklicznie co określony czas.
-1. run(self): Metoda uruchamia główną pętlę interfejsu użytkownika.
-1. __exit_clicked(self): Ta metoda obsługuje zdarzenie zamknięcia aplikacji.
-Pozostałe funkcje odpowiadają za obsługę różnych akcji użytkownika, takich jak dodawanie szablonów, grup, wysyłanie wiadomości
+* Konstruktor klasy AddContactWindow inicjalizuje nowe okno dialogowe i przyjmuje jako argument parent, który jest instancją nadrzędnego okna. Konstruktor wywołuje metodę __init__ klasy bazowej Toplevel oraz ustawia referencję do okna nadrzędnego.
 
-- TemplateEditor:
-Klasa TemplateEditor umożliwia użytkownikowi edycję szablonów wiadomości w aplikacji MailBuddy.
-1. __init__(self, parent: AppUI, master: Misc, obj: Template | None = None): Konstruktor klasy inicjalizuje okno edycji szablonu, przyjmując obiekt szablonu jako opcjonalny argument.
-1. prepareInterface(self): Metoda przygotowuje interfejs okna edycji szablonu, umożliwiając użytkownikowi wprowadzenie zmian w treści szablonu.
-1. __save_template_clicked(self, template_name: str, template_content: str): Ta metoda zapisuje wprowadzone zmiany w szablonie wiadomości.
-1. __template_window_insert_placeholder(self, template_text: str, placeholders: list[str] = []): Metoda wstawia nową lukę do szablonu wiadomości.
+* Klasa AddContactWindow zawiera metodę prepareInterface, która jest odpowiedzialna za przygotowanie interfejsu użytkownika okna dialogowego. Metoda ta ustawia tytuł okna i tworzy elementy interfejsu, takie jak etykiety, pola tekstowe oraz przycisk. Etykiety i pola tekstowe umożliwiają użytkownikowi wprowadzenie adresu e-mail, imienia i nazwiska nowego kontaktu. Przycisk "Dodaj kontakt" wywołuje metodę add_manual_contact.
 
-- GroupEditor:
-Klasa GroupEditor umożliwia użytkownikowi tworzenie i edycję grup mailowych w aplikacji MailBuddy.
-1. prepareInterface(self): Ta metoda przygotowuje interfejs okna edycji grupy, pozwalając użytkownikowi na dodawanie i usuwanie kontaktów z grupy.
-1. update(self): Metoda aktualizuje widok okna edycji grupy, odzwierciedlając wprowadzone zmiany.
-1. add_contact(self, c: Contact): Dodaje nowy kontakt do grupy.
-1. add_contact_from_list_window(self): Metoda otwiera okno, które umożliwia dodanie kontaktów z listy do grupy.
-1. __save_group_clicked(self): Ta metoda zapisuje wprowadzone zmiany w grupie kontaktów.
+* Metoda add_manual_contact jest odpowiedzialna za pobieranie danych wprowadzonych przez użytkownika w pola tekstowe, tworzenie nowego obiektu kontaktu i aktualizowanie nadrzędnego okna. Jeśli użytkownik nie wprowadzi adresu e-mail, wyświetlany jest komunikat błędu.
+
+
+##  AppUI.py
+AppUI.py odpowiada za główny interfejs użytkownika programu MailBuddy. Kluczową klasą w tym pliku jest AppUI, która zarządza całym GUI aplikacji, w tym tworzeniem, aktualizacją i interakcją z różnymi elementami interfejsu użytkownika.
+
+* W klasie AppUI konstruktor __init__ inicjalizuje główne okno aplikacji oraz tworzy listy do przechowywania grup i szablonów, jak również inicjalizuje zmienną do przechowywania okna edycji szablonów. Metoda prepareInterface ustawia podstawowe właściwości okna, takie jak tytuł, kolor tła, minimalne wymiary oraz sposób reagowania na zamknięcie okna. Następnie wywołuje metody odpowiedzialne za tworzenie menu, paneli grup mailingowych, szablonów oraz wejściowego panelu maili.
+
+* Metoda populateInterface jest używana do aktualizacji interfejsu użytkownika na podstawie bieżących danych, wywołując metody update_templates i update_groups, które odświeżają zawartość listboxów odpowiednio dla szablonów i grup. Metody setSender, setUser i setDb pozwalają na ustawienie obiektów odpowiedzialnych za wysyłanie maili, bieżącego użytkownika oraz bazy danych.
+
+* Metoda run uruchamia główną pętlę aplikacji, umożliwiając interakcję użytkownika z GUI. Funkcja errorHandler definiuje sposób obsługi wyjątków i błędów, wyświetlając komunikaty o błędach w oknie dialogowym.
+
+Interfejs użytkownika jest podzielony na kilka paneli:
+
+* Panel grup mailingowych (__create_mailing_group_pane), który zawiera listbox do wyświetlania grup, etykietę oraz przycisk do wybierania grupy.
+* Panel szablonów (__create_template_pane), który zawiera listbox do wyświetlania szablonów, etykietę oraz przycisk do wybierania szablonu.
+* Panel wejściowy maili (__create_mail_input_pane), który zawiera pole do wprowadzania adresów e-mail, etykietę oraz element HTMLLabel do wyświetlania zawartości wybranego szablonu.
+
+
+
+
+
+
 
 # Folder MessagingService
 ## Plik accountInfo.py
