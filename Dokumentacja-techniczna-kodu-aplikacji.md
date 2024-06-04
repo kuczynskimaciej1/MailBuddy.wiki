@@ -178,6 +178,39 @@ Otwiera okno dialogowe do wyboru pliku Excel, wczytuje adresy email z wybranego 
 Otwiera okno dialogowe do zapisania pliku Excel, zbiera adresy email z pola tekstowego i zapisuje je do pliku Excel.
 
 
+## Settings.py
+Settings.py zawiera kod odpowiedzialny za zarządzanie ustawieniami użytkownika w aplikacji
+
+* __init__ - Inicjalizuje okno ustawień, ustawiając rodzica (parent) oraz konfiguruje wygląd okna.
+* prepareInterface
+Konfiguruje interfejs użytkownika, ustawiając tytuł okna oraz rozmieszczenie widżetów. Tworzy i rozmieszcza etykiety, pola tekstowe, przyciski oraz definiuje ich akcje.
+
+* Widżety:
+1.  label - Etykieta z tytułem "MailBuddy".
+1. email_combobox - Pole wyboru adresu email.
+1. password_entry - Pole tekstowe do wprowadzania hasła.
+1. connect_button - Przycisk do połączenia z wybranym adresem email.
+1. change_email_button - Przycisk do dodania nowego adresu email.
+1. close_button - Przycisk do zamknięcia okna ustawień.
+* pdateCombobox
+Aktualizuje zawartość pola wyboru adresu email na podstawie instancji klasy User.
+* getUser
+Pobiera wybrany adres email i hasło, a następnie wyszukuje odpowiedniego użytkownika w liście instancji klasy User. Jeśli użytkownik nie istnieje, tworzy nowego użytkownika.
+* connect
+Pobiera użytkownika za pomocą getUser, odkrywa ustawienia email i wyświetla odpowiednie informacje o połączeniu.
+* change_email
+Otwiera okno dialogowe do wprowadzenia nowego adresu email, a następnie dodaje go do listy użytkowników.
+* close
+Zamyka okno ustawień.
+
+
+
+
+
+
+
+
+
 
 
 
